@@ -1,0 +1,28 @@
+{
+  "name": "ai-characters",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "dev:server": "npm --workspace server run dev",
+    "dev:web": "npm --workspace web run dev",
+    "dev": "concurrently -n server,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "seed": "npm --workspace server run seed",
+    "portraits": "tsx tools/generate-portraits.ts",
+    "portrait": "tsx tools/generate-portraits.ts",
+    "demo:record": "tsx tools/record-demo.ts"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "concurrently": "^9.1.0",
+    "playwright": "^1.59.1",
+    "replicate": "^1.4.0",
+    "tsx": "^4.21.0"
+  }
+}

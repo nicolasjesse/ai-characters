@@ -1,0 +1,25 @@
+CLAUDE.md
+docs/
+NOTES.md
+PLAN.md
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+.vite/
+.postgres-data/
+*.tsbuildinfo
+
+# Dev artifacts — ad-hoc screenshots at repo root (keep portraits in web/public/)
+/*.png
+
+# Playwright MCP session artifacts
+.playwright-mcp/
+
+# Claude Code local
+.claude/

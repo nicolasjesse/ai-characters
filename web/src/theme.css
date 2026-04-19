@@ -1,0 +1,947 @@
+/* ================================================================
+ * THE HALL OF VOICES — medieval merchant-hall aesthetic
+ * Carved brass, aged parchment, torch-lit wood, blackletter display.
+ * ============================================================== */
+
+:root {
+  /* Dark wood + night */
+  --bg-black:        #0a0705;
+  --bg-deep:         #120c07;
+  --wood-darkest:    #0e0905;
+  --wood-dark:       #1a110a;
+  --wood-mid:        #2a1d11;
+  --wood-light:      #3a2919;
+
+  /* Gold / brass */
+  --gold-pale:       #f5dc8d;
+  --gold:            #c49a3e;
+  --gold-dim:        #8a6a2a;
+  --gold-dark:       #5a4017;
+  --gold-shadow:     #241806;
+  --brass:           #7e5e24;
+  --brass-dark:      #3f2d10;
+
+  /* Oxblood accent — used sparingly for hover/focus to break the mono-ochre */
+  --oxblood:         #7a1e16;
+  --oxblood-dim:     #4a110c;
+  --oxblood-glow:    rgba(168, 46, 34, 0.35);
+
+  /* Parchment + bone */
+  --parchment:       #e3cf95;
+  --parchment-aged:  #c8ae6f;
+  --parchment-edge:  #8c6d3a;
+  --bone:            #ded0a7;
+
+  /* Ambience accents */
+  --ember:           #d86a1f;
+  --ember-dim:       #7e4413;
+  --torch:           #ffb56a;
+  --blood:           #6a1a14;
+  --ink:             #1a1108;
+
+  /* Text */
+  --text:            #d9c9a3;
+  --text-strong:     #ecd9a4;
+  --text-dim:        #8e7c56;
+  --text-faint:      #58513f;
+
+  /* Fonts */
+  --font-blackletter: "UnifrakturCook", "IM Fell DW Pica", serif;
+  --font-carved:      "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-serif:       "Cinzel", Georgia, serif;
+  --font-body:        "Cormorant Garamond", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg-black);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.55;
+  font-feature-settings: "liga", "dlig";
+}
+
+/* ---------- Atmospheric background ---------- */
+
+/* The page itself is a dark-wood hall lit by two torches at the top corners.
+ * We layer:
+ *   (1) warm radial glows bleeding in from the top
+ *   (2) an aged-wood base gradient
+ *   (3) a faint SVG grain/noise texture so nothing ever reads "flat"           */
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 10% 0%,
+      rgba(255, 181, 106, 0.10) 0%,
+      rgba(255, 140, 70, 0.04) 30%,
+      transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 0%,
+      rgba(255, 181, 106, 0.10) 0%,
+      rgba(255, 140, 70, 0.04) 30%,
+      transparent 70%),
+    radial-gradient(ellipse 90% 90% at 50% 120%,
+      rgba(40, 22, 6, 0.6) 0%,
+      transparent 65%),
+    linear-gradient(180deg,
+      #100a06 0%,
+      #0b0704 45%,
+      #080502 100%),
+    var(--bg-black);
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* SVG noise overlay — tiny grain that keeps the dark surfaces alive */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.35  0 0 0 0 0.15  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Faint vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 40%,
+      rgba(0, 0, 0, 0.55) 100%);
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ---------- Page frame ---------- */
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 4rem;
+  position: relative;
+}
+
+/* ---------- Masthead ---------- */
+
+.app-header {
+  text-align: center;
+  margin: 0 auto 3.5rem;
+  position: relative;
+}
+
+.app-title {
+  font-family: var(--font-blackletter);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  margin: 0;
+  /* Carved-into-brass: bright gold fill via gradient, dark shadow below */
+  color: transparent;
+  background: linear-gradient(180deg,
+    #ffeaa8 0%,
+    #d9a842 45%,
+    #a67e2d 70%,
+    #5b3f13 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter:
+    drop-shadow(0 2px 0 rgba(0,0,0,0.85))
+    drop-shadow(0 0 32px rgba(201, 154, 62, 0.45))
+    drop-shadow(0 0 80px rgba(216, 106, 31, 0.15));
+  text-rendering: geometricPrecision;
+}
+
+.app-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+  margin: 0.5rem 0 0;
+}
+
+.app-divider {
+  display: block;
+  margin: 1.4rem auto 0;
+  opacity: 0.85;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 2rem;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+}
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* Staggered card reveal on mount */
+.card {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: card-in 680ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.card:nth-child(1) { animation-delay: 0.02s; }
+.card:nth-child(2) { animation-delay: 0.10s; }
+.card:nth-child(3) { animation-delay: 0.18s; }
+.card:nth-child(4) { animation-delay: 0.26s; }
+.card:nth-child(5) { animation-delay: 0.34s; }
+.card:nth-child(6) { animation-delay: 0.42s; }
+
+@keyframes card-in {
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Character card ----------
+ *
+ * Structure:
+ *   .card
+ *     .card-frame            (the gilded outer frame — multi-layer borders)
+ *       .card-corner tl/tr/bl/br   (SVG corner filigree, absolute)
+ *       .card-banner          (top scroll banner with name)
+ *       .card-portrait-frame  (inset well for the painted portrait)
+ *       .card-title           (italic role line)
+ *       .card-footer          (brass plaque: stat + Speak button)
+ */
+
+.card {
+  /* reset button */
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+  position: relative;
+  aspect-ratio: 3 / 4.6;
+
+  transition:
+    transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 380ms ease;
+}
+
+.card-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Asymmetric radius: strongly arched top, gentle bottom — reads as an
+   * illuminated manuscript panel rather than a flat rectangle. */
+  border-radius: 22px 22px 8px 8px;
+
+  /* The plaque itself: aged wood base, slightly warmer on top */
+  background:
+    linear-gradient(180deg,
+      #2e1f12 0%,
+      #1a110a 55%,
+      #100a05 100%);
+
+  /* Softer single-bevel frame + a faint oxblood undertone on the drop shadow.
+   * The old three-tier gold ring read too "squared-off"; this gives a single
+   * confident gilded edge and lets the rounded shape breathe. */
+  box-shadow:
+    /* outer rim gold bevel — single warm ring */
+    0 0 0 1px var(--gold-dark),
+    0 0 0 2px var(--gold-dim),
+    /* inner gold hairline */
+    inset 0 0 0 1px rgba(120, 88, 32, 0.55),
+    /* interior wood inset shadow */
+    inset 0 0 28px rgba(0, 0, 0, 0.85),
+    inset 0 0 90px rgba(0, 0, 0, 0.3),
+    /* drop shadow onto the "table" — hint of oxblood */
+    0 12px 28px rgba(0, 0, 0, 0.7),
+    0 4px 10px rgba(26, 6, 4, 0.45);
+}
+
+/* Hover: the card lifts and the gold breathes warmer */
+.card:hover, .card:focus-visible {
+  outline: none;
+  transform: translateY(-6px);
+  filter: brightness(1.06);
+}
+.card:hover .card-frame, .card:focus-visible .card-frame {
+  box-shadow:
+    0 0 0 1px var(--gold-dim),
+    0 0 0 2px var(--gold),
+    inset 0 0 0 1px rgba(160, 120, 50, 0.75),
+    inset 0 0 28px rgba(0, 0, 0, 0.8),
+    inset 0 0 90px rgba(0, 0, 0, 0.25),
+    0 20px 42px rgba(0, 0, 0, 0.8),
+    /* dual hover glow: ember warmth + oxblood edge */
+    0 0 38px rgba(216, 106, 31, 0.2),
+    0 0 0 5px var(--oxblood-glow);
+}
+
+/* Corner filigrees sit inside the frame, half on the rim */
+.card-corner {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  z-index: 3;
+  filter:
+    drop-shadow(0 1px 0 rgba(0,0,0,0.7))
+    drop-shadow(0 0 4px rgba(216, 158, 62, 0.2));
+}
+/* Corners are pulled in slightly so they sit inside the now-rounded frame
+ * rather than poking out past the arch. */
+.card-corner.tl { top: 4px; left: 4px; }
+.card-corner.tr { top: 4px; right: 4px; }
+.card-corner.bl { bottom: 2px; left: 2px; }
+.card-corner.br { bottom: 2px; right: 2px; }
+
+/* ---------- Card top banner (carved scroll) ---------- */
+
+.card-banner {
+  position: relative;
+  padding: 0.85rem 2rem 0.65rem;
+  text-align: center;
+  z-index: 2;
+  /* Match the card's top arch so the banner sits inside the curve cleanly */
+  border-radius: 20px 20px 0 0;
+
+  /* Parchment-on-wood inset strip */
+  background:
+    linear-gradient(180deg,
+      rgba(62, 46, 22, 0.55) 0%,
+      rgba(26, 17, 10, 0.85) 100%),
+    linear-gradient(90deg,
+      rgba(0,0,0,0.45) 0%,
+      rgba(0,0,0,0) 15%,
+      rgba(0,0,0,0) 85%,
+      rgba(0,0,0,0.45) 100%);
+  border-bottom: 1px solid var(--gold-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 140, 0.12),
+    inset 0 -6px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* The banner has tapered gold endcaps to read as a stretched scroll */
+.card-banner::before,
+.card-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+}
+.card-banner::before { left: 8px; }
+.card-banner::after  { right: 8px; }
+
+.card-name {
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.85),
+    0 0 8px rgba(216, 158, 62, 0.35);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* ---------- Portrait well ---------- */
+
+.card-portrait-frame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  margin: 0.55rem 0.65rem 0;
+  background: #000;
+  /* Gentle arch echoing the outer frame, flat bottom so it meets the title band */
+  border-radius: 12px 12px 4px 4px;
+  box-shadow:
+    inset 0 0 0 1px var(--gold-dark),
+    inset 0 0 14px rgba(0, 0, 0, 0.9);
+  min-height: 0;
+}
+
+.card-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) saturate(0.95);
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 400ms ease;
+}
+.card:hover .card-portrait {
+  transform: scale(1.03);
+  filter: contrast(1.1) saturate(1);
+}
+
+/* Painted-portrait vignette */
+.card-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(180deg,
+      rgba(0,0,0,0) 75%,
+      rgba(0,0,0,0.35) 100%);
+}
+
+/* ---------- Card title (italic role) ---------- */
+
+.card-title {
+  padding: 0.55rem 0.8rem 0.35rem;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--parchment-aged);
+  text-align: center;
+  line-height: 1.25;
+  min-height: 2.4em;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Brass footer plaque ---------- */
+
+.card-footer {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.95rem 0.75rem;
+  z-index: 2;
+  border-radius: 0 0 6px 6px;
+
+  background:
+    linear-gradient(180deg,
+      rgba(38, 26, 14, 0.8) 0%,
+      rgba(16, 10, 6, 0.9) 100%);
+  /* Double hairline: gold primary, oxblood undertone catches the eye */
+  border-top: 1px solid var(--gold-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 220, 140, 0.1),
+    inset 0 2px 0 rgba(122, 30, 22, 0.35),
+    inset 0 8px 12px rgba(0, 0, 0, 0.55);
+}
+
+.card-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold-pale);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8);
+}
+.card-stat-svg { display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.7)); }
+
+.card-cta {
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-pale);
+  text-transform: uppercase;
+  padding: 0.28rem 0.85rem;
+  border-radius: 1px;
+  background:
+    linear-gradient(180deg, #3e2d15 0%, #1f1509 100%);
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    inset 0 1px 0 rgba(255, 220, 140, 0.18),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.85);
+  transition: color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+.card:hover .card-cta, .card:focus-visible .card-cta {
+  color: #fff3c8;
+  /* On hover the CTA shifts toward a deep oxblood — warm and unmistakable */
+  background: linear-gradient(180deg, #5e2418 0%, #2c0f0a 100%);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    inset 0 1px 0 rgba(255, 240, 180, 0.3),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7),
+    0 0 14px var(--oxblood-glow);
+}
+
+/* ---------- Loading / error states ---------- */
+
+.loading, .error {
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+.error { color: var(--blood); }
+
+/* ============================================================== *
+ * CHAT VIEW — an open grimoire on a lectern
+ * ============================================================== */
+
+.chat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  height: calc(100vh - 10rem);
+  min-height: 620px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background:
+    linear-gradient(180deg, #1c130b 0%, #120b06 100%);
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    0 0 0 2px var(--gold-dim),
+    0 0 0 3px var(--gold-dark),
+    inset 0 0 0 1px var(--gold-dark),
+    inset 0 0 0 2px rgba(120, 88, 32, 0.4),
+    inset 0 0 60px rgba(0, 0, 0, 0.7),
+    0 18px 50px rgba(0, 0, 0, 0.75);
+  animation: chat-in 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.chat-corner {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 3;
+  filter:
+    drop-shadow(0 1px 0 rgba(0,0,0,0.7))
+    drop-shadow(0 0 6px rgba(216, 158, 62, 0.25));
+}
+.chat-corner.tl { top: -4px; left: -4px; }
+.chat-corner.tr { top: -4px; right: -4px; }
+.chat-corner.bl { bottom: -4px; left: -4px; }
+.chat-corner.br { bottom: -4px; right: -4px; }
+
+/* ---------- Side portrait panel ---------- */
+
+.chat-portrait-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1rem 1.1rem 1.2rem;
+  gap: 0.85rem;
+  border-right: 1px solid var(--gold-dark);
+  background:
+    linear-gradient(180deg,
+      rgba(30, 20, 10, 0.55) 0%,
+      rgba(10, 6, 3, 0.85) 100%);
+  box-shadow: inset -6px 0 10px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+
+.chat-portrait-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px 20px 6px 6px;
+  background: #000;
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    0 0 0 2px var(--gold-dim),
+    inset 0 0 0 1px rgba(120, 88, 32, 0.5),
+    inset 0 0 50px rgba(0, 0, 0, 0.6),
+    0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
+.chat-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.06) saturate(0.98);
+}
+
+/* Painterly vignette over the portrait so it reads as a framed painting */
+.chat-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 55%,
+      rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(180deg,
+      rgba(0,0,0,0) 70%,
+      rgba(0,0,0,0.35) 100%);
+}
+
+.chat-portrait-plaque {
+  padding: 0.55rem 0.4rem 0.1rem;
+  text-align: center;
+}
+.chat-portrait-name {
+  font-family: var(--font-blackletter);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  color: var(--gold-pale);
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.85),
+    0 0 14px rgba(216, 106, 31, 0.18);
+}
+.chat-portrait-title {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--parchment-aged);
+  margin-top: 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Chat main column ---------- */
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- Chat header — brass plaque ---------- */
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 1.4rem;
+  border-bottom: 1px solid var(--gold-dark);
+  background:
+    linear-gradient(180deg,
+      rgba(58, 42, 20, 0.7) 0%,
+      rgba(18, 12, 6, 0.9) 100%);
+  box-shadow: inset 0 -6px 10px rgba(0,0,0,0.6);
+  position: relative;
+}
+
+.back-btn {
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  background: linear-gradient(180deg, #3e2d15 0%, #1f1509 100%);
+  border: none;
+  padding: 0.5rem 0.95rem;
+  border-radius: 1px;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    inset 0 1px 0 rgba(255, 220, 140, 0.15),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8);
+  transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.back-btn:hover {
+  color: #fff3c8;
+  background: linear-gradient(180deg, #5a421e 0%, #30200d 100%);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    inset 0 1px 0 rgba(255, 240, 180, 0.25),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7);
+}
+
+.chat-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* The portrait in the chat header is a brass medallion */
+.chat-header-portrait {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    0 0 0 3px var(--brass),
+    0 0 0 4px var(--gold-dark),
+    0 0 0 6px var(--gold-dim),
+    0 0 0 7px var(--gold-dark),
+    0 0 12px rgba(216, 106, 31, 0.25);
+}
+
+.chat-header-name {
+  font-family: var(--font-blackletter);
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: var(--gold-pale);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.8),
+               0 0 12px rgba(216, 106, 31, 0.15);
+}
+.chat-header-title {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--parchment-aged);
+  margin-top: 0.1rem;
+}
+
+/* ---------- Scroll of messages ---------- */
+
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.6rem 1.4rem;
+  background:
+    radial-gradient(ellipse at top,
+      rgba(58, 42, 20, 0.25) 0%,
+      transparent 60%);
+}
+
+.chat-scroll::-webkit-scrollbar { width: 10px; }
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-left: 1px solid var(--gold-dark);
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-dim), var(--gold-dark));
+  border-radius: 2px;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.chat-empty {
+  text-align: center;
+  color: var(--text-faint);
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.15rem;
+  padding: 3rem 1rem;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Message bubbles — parchment notes ---------- */
+
+.bubble {
+  max-width: 78%;
+  padding: 0.85rem 1.15rem 0.95rem;
+  border-radius: 2px;
+  position: relative;
+  animation: bubble-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bubble-role {
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+}
+
+.bubble-content {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Assistant: aged parchment with a torn-edge feel */
+.bubble-assistant {
+  align-self: flex-start;
+  background:
+    linear-gradient(180deg,
+      rgba(216, 196, 150, 0.96) 0%,
+      rgba(188, 166, 116, 0.94) 100%);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--parchment-edge),
+    0 1px 2px rgba(0,0,0,0.5),
+    0 8px 18px rgba(0, 0, 0, 0.55),
+    inset 0 0 30px rgba(140, 109, 58, 0.15);
+  /* subtle paper noise */
+  background-image:
+    linear-gradient(180deg,
+      rgba(216, 196, 150, 0.96) 0%,
+      rgba(188, 166, 116, 0.94) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.25 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-blend-mode: multiply;
+}
+.bubble-assistant .bubble-role { color: #5c3b14; }
+
+/* User: carved wood plaque with gold trim */
+.bubble-user {
+  align-self: flex-end;
+  background:
+    linear-gradient(180deg, #2f2213 0%, #1a110a 100%);
+  color: var(--text-strong);
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    inset 0 0 0 1px rgba(120, 88, 32, 0.35),
+    inset 0 1px 0 rgba(255, 220, 140, 0.1),
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+.bubble-user .bubble-role { color: var(--gold-dim); text-align: right; }
+
+.cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--ember);
+  animation: blink 900ms steps(2) infinite;
+  transform: translateY(-1px);
+  text-shadow: 0 0 6px rgba(216, 106, 31, 0.6);
+}
+@keyframes blink { 50% { opacity: 0.15; } }
+
+/* ---------- Composer — brass-trimmed scroll input ---------- */
+
+.composer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border-top: 1px solid var(--gold-dark);
+  background:
+    linear-gradient(180deg,
+      rgba(26, 17, 10, 0.95) 0%,
+      rgba(10, 6, 3, 0.98) 100%);
+  box-shadow: inset 0 6px 10px rgba(0,0,0,0.5);
+}
+
+.composer-input {
+  flex: 1;
+  background: var(--wood-darkest);
+  color: var(--text-strong);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 1px;
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    inset 0 0 0 1px rgba(60, 40, 16, 0.6),
+    inset 0 2px 5px rgba(0, 0, 0, 0.75);
+  transition: box-shadow 200ms ease;
+}
+.composer-input::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+.composer-input:focus {
+  box-shadow:
+    0 0 0 1px var(--gold),
+    inset 0 0 0 1px rgba(140, 102, 40, 0.6),
+    inset 0 2px 5px rgba(0, 0, 0, 0.75),
+    0 0 14px rgba(216, 106, 31, 0.18);
+}
+.composer-input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.composer-send {
+  font-family: var(--font-carved);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+  padding: 0.6rem 1.35rem;
+  border: none;
+  border-radius: 1px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #3e2d15 0%, #1f1509 100%);
+  box-shadow:
+    0 0 0 1px var(--gold-dark),
+    inset 0 1px 0 rgba(255, 220, 140, 0.18),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.85);
+  transition: color 200ms ease, background 200ms ease, box-shadow 200ms ease;
+}
+.composer-send:hover:not(:disabled) {
+  color: #fff3c8;
+  background: linear-gradient(180deg, #5a421e 0%, #30200d 100%);
+  box-shadow:
+    0 0 0 1px var(--gold),
+    inset 0 1px 0 rgba(255, 240, 180, 0.3),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(216, 106, 31, 0.25);
+}
+.composer-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 880px) {
+  .chat {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .chat-portrait-panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--gold-dark);
+    box-shadow: inset 0 -6px 10px rgba(0,0,0,0.55);
+  }
+  .chat-portrait-frame {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 86px;
+    border-radius: 10px 10px 4px 4px;
+  }
+  .chat-portrait-plaque { flex: 1; text-align: left; padding: 0; }
+  .chat-portrait-name { font-size: 1.25rem; }
+  .chat-portrait-title { font-size: 0.9rem; }
+}
+
+@media (max-width: 640px) {
+  .app { padding: 2rem 1rem 2rem; }
+  .chat { height: calc(100vh - 6rem); min-height: 520px; }
+  .chat-header { padding: 0.75rem 0.9rem; }
+  .bubble { max-width: 92%; }
+}
